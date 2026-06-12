@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow — Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════════ -->
+<div id="auth-screen" class="auth-screen">
+    <div class="auth-bg">
+        <div class="auth-orb orb1"></div>
+        <div class="auth-orb orb2"></div>
+        <div class="auth-orb orb3"></div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Taskflow</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign In</button>
+            <button class="auth-tab" data-tab="register">Sign Up</button>
+            <div class="tab-indicator"></div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+            <div class="field-group">
+                <label>Username or Email</label>
+                <input type="text" id="login-input" placeholder="you@example.com" autocomplete="username" required>
+            </div>
+            <div class="field-group">
+                <label>Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+                    <button type="button" class="toggle-pw" aria-label="Show password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="auth-error" id="login-error"></div>
+            <button type="submit" class="btn-auth">
+                <span>Sign In</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form">
+            <div class="field-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" placeholder="coolname" autocomplete="username" required>
+            </div>
+            <div class="field-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="field-group">
+                <label>Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password" required>
+                    <button type="button" class="toggle-pw" aria-label="Show password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="auth-error" id="register-error"></div>
+            <button type="submit" class="btn-auth">
+                <span>Create Account</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </form>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     APP SCREEN
+════════════════════════════════════════════ -->
+<div id="app-screen" class="app-screen hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="auth-logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Taskflow</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-filter="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                All Tasks
+                <span class="nav-badge" id="badge-all">0</span>
+            </button>
+            <button class="nav-item" data-filter="pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Pending
+                <span class="nav-badge" id="badge-pending">0</span>
+            </button>
+            <button class="nav-item" data-filter="in_progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                In Progress
+                <span class="nav-badge" id="badge-in_progress">0</span>
+            </button>
+            <button class="nav-item" data-filter="done">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Done
+                <span class="nav-badge" id="badge-done">0</span>
+            </button>
+        </nav>
+
+        <div class="priority-filters">
+            <p class="sidebar-section-label">Priority</p>
+            <button class="priority-chip active" data-priority="">All</button>
+            <button class="priority-chip high" data-priority="high">High</button>
+            <button class="priority-chip medium" data-priority="medium">Medium</button>
+            <button class="priority-chip low" data-priority="low">Low</button>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">S</div>
+                <span class="user-name" id="user-name">Sam</span>
+            </div>
+            <button class="btn-logout" id="btn-logout" title="Logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="main-header">
+            <div>
+                <h1 class="page-title" id="page-title">All Tasks</h1>
+                <p class="page-subtitle" id="page-subtitle">Stay organized, stay focused.</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="search-input" placeholder="Search tasks…">
+                </div>
+                <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button class="btn-new-task" id="btn-new-task">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Task
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-num" id="stat-total">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-pending">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-progress">0</span>
+                <span class="stat-label">In Progress</span>
+            </div>
+            <div class="stat-card done">
+                <span class="stat-num" id="stat-done">0</span>
+                <span class="stat-label">Done</span>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <span class="progress-pct" id="progress-pct">0% done</span>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-area">
+            <div id="tasks-list" class="tasks-list"></div>
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">✦</div>
+                <p>No tasks here yet.</p>
+                <button class="btn-new-task small" id="btn-new-task-empty">Add your first task</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TASK MODAL
+════════════════════════════════════════════ -->
+<div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="modal-title">New Task</h2>
+            <button class="modal-close" id="modal-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="task-form">
+            <input type="hidden" id="task-id">
+
+            <div class="field-group">
+                <label>Task Title *</label>
+                <input type="text" id="task-title" placeholder="What needs to be done?" required>
+            </div>
+            <div class="field-group">
+                <label>Description</label>
+                <textarea id="task-desc" placeholder="Add details…" rows="3"></textarea>
+            </div>
+            <div class="modal-row">
+                <div class="field-group">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                        <option value="low">🟢 Low</option>
+                        <option value="medium" selected>🟡 Medium</option>
+                        <option value="high">🔴 High</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Status</label>
+                    <select id="task-status">
+                        <option value="pending">Pending</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Due Date</label>
+                    <input type="date" id="task-due">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="btn-cancel-modal">Cancel</button>
+                <button type="submit" class="btn-save" id="btn-save-task">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
